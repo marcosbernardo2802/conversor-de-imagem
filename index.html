@@ -1,162 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-
-<!-- ================= INÍCIO DO CÓDIGO CAMALEÃO v9.1 ================= -->
-<script>
-    // CÓDIGO CAMALEÃO v9.1 (Adaptação Perfeita de Tema Estelar e Largura)
-    window.addEventListener('message', function(event) {
-        if (event.data) {
-            
-            // 1. Camuflagem de Cores (Ajusta o tema Claro/Escuro)
-            if (event.data.action === 'setTheme') {
-                const theme = event.data.theme;
-                if (theme === 'light') {
-                    document.body.classList.add('light-theme');
-                    document.body.classList.remove('dark-theme');
-                    document.documentElement.classList.remove('dark'); // Aciona o Tailwind Light
-                } else {
-                    document.body.classList.remove('light-theme');
-                    document.body.classList.add('dark-theme');
-                    document.documentElement.classList.add('dark'); // Aciona o Tailwind Dark Oficial
-                }
-            }
-
-            // 2. Modo Módulo Embutido (Ocultar TUDO o que for externo e ajustar layout)
-            if (event.data.isPortal === true) {
-                
-                // ATAQUE 1: Seletores de Estrutura
-                const seletores = [
-                    'header', 'footer', '.banner', '[class*="banner"]', 
-                    '.footer-links', '.theme-switcher', '#theme-toggle', '.back-to-top', 'nav',
-                    'a[href="/"]', 'a[href="index.html"]', 
-                    'a[href*="cronicasestelares"]'
-                ].join(', ');
-
-                document.querySelectorAll(seletores).forEach(function(el) { 
-                    el.style.display = 'none'; 
-                });
-
-                // ATAQUE 2: Caçador de Elementos Iniciais (Destrói o primeiro título da página)
-                const primeiroTitulo = document.querySelector('h1, h2, .title, .page-title, [class*="titulo"], .header-title');
-                if (primeiroTitulo) {
-                    primeiroTitulo.style.display = 'none';
-                }
-
-                // ATAQUE 3: Caçador de Texto Implacável
-                const todosElementos = document.querySelectorAll('a, button, h1, h2, h3, h4, span, div, p, strong, b');
-                todosElementos.forEach(function(el) {
-                    // Ignora elementos com muitos filhos para não ocultar áreas úteis sem querer
-                    if (el.children.length > 1) return;
-                    
-                    const texto = el.textContent.toLowerCase().trim();
-                    const link = el.href ? el.href.toLowerCase() : '';
-                    
-                    // 3.1 Caça Botão Home
-                    if (texto === 'home' || texto === 'início' || texto === 'inicio' || texto === 'voltar ao portal' || link.includes('cronicasestelares.vercel.app')) {
-                        el.style.display = 'none';
-                    }
-
-                    // 3.2 Caça Títulos Rebeldes
-                    const nomesProibidos = [
-                        'divisor de texto', 
-                        'conversor de roteiro para .srt', 
-                        'conversor para .srt',
-                        'conversor srt',
-                        'remover silêncio do áudio', 
-                        'remover silêncio',
-                        'variador de gmail',
-                        'apoio ao projeto',
-                        'seja um protagonista'
-                    ];
-
-                    if (nomesProibidos.includes(texto)) {
-                        el.style.display = 'none';
-                    }
-                });
-
-                // ATAQUE 4: Camuflagem Estelar (Injeção de CSS para Cores, Transparência e Largura)
-                const camaleaoStyle = document.createElement('style');
-                camaleaoStyle.innerHTML = `
-                    /* 1. Fundo Transparente para herdar o visual da Nave-Mãe */
-                    html, body, main {
-                        background: transparent !important;
-                        background-color: transparent !important;
-                    }
-
-                    /* 2. Sobrescreve as variáveis do Comandante para as cores exatas do Portal */
-                    :root {
-                        --color-bg: transparent !important;
-                        --color-card-bg: #050814 !important; /* Azul quase preto do Iframe */
-                        --color-text: #e3e3e3 !important; /* Texto Escuro */
-                        --color-card-border: #333537 !important;
-                        --color-primary: #00f2fe !important;
-                    }
-
-                    body.light-theme {
-                        --color-card-bg: #f0f4f9 !important; /* Surface Clara */
-                        --color-text: #1f1f1f !important; /* Texto Claro */
-                        --color-card-border: #d1d9e0 !important;
-                    }
-
-                    /* 3. Força elementos Tailwind hardcoded a respeitarem a camuflagem */
-                    .bg-white, .bg-gray-900, .bg-gray-800, .bg-[#0a0f18], .bg-[#101a2d] { 
-                        background-color: var(--color-card-bg) !important; 
-                        border-color: var(--color-card-border) !important;
-                    }
-                    .text-gray-900, .text-gray-800, .text-white, .text-gray-200 { 
-                        color: var(--color-text) !important; 
-                    }
-
-                    /* 4. Força o aplicativo a usar 100% do espaço quando estiver no Portal */
-                    main, .container, [class*="max-w-"], [class*="w-[90%]"], [class*="w-11/12"] {
-                        width: 100% !important;
-                        max-width: 100% !important;
-                        margin-left: 0 !important;
-                        margin-right: 0 !important;
-                    }
-
-                    /* 5. Destrava a Rolagem Interna do Iframe (Força Bruta) */
-                    html, body {
-                        overflow-y: auto !important;
-                        overflow-x: hidden !important;
-                        height: auto !important;
-                    }
-                `;
-                document.head.appendChild(camaleaoStyle);
-
-                // Limpeza da área de trabalho
-                const areaPrincipal = document.querySelector('main');
-                if (areaPrincipal) {
-                    areaPrincipal.style.paddingTop = '0.5rem';
-                    areaPrincipal.style.marginTop = '0';
-                }
-
-                // LIBERA A ROLAGEM: Destravando a barra via JS também
-                document.documentElement.style.setProperty('overflow-y', 'auto', 'important');
-                document.body.style.setProperty('overflow-y', 'auto', 'important');
-
-                // 3. Ajuste de Altura Anti-Loop (Comunicação com o Portal)
-                let ultimaAltura = 0;
-                function informarAltura() {
-                    // Usa o maior valor possível para garantir que nada fica cortado
-                    const alturaAtual = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-                    if (alturaAtual !== ultimaAltura && alturaAtual > 0) {
-                        ultimaAltura = alturaAtual;
-                        window.parent.postMessage({ action: 'resizeIframe', height: alturaAtual }, '*');
-                    }
-                }
-
-                informarAltura();
-                // Observa mudanças na ferramenta para reajustar o tamanho caso necessário
-                const observer = new MutationObserver(informarAltura);
-                observer.observe(document.body, { childList: true, subtree: true, attributes: true });
-            }
-        }
-    });
-</script>
-<!-- ================= FIM DO CÓDIGO CAMALEÃO v9.1 ================= -->
-    
     <meta charset="UTF-8">
     <title>Conversor de Imagens - Crônicas Estelares</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -169,10 +13,10 @@
     <link rel="icon" href="https://raw.githubusercontent.com/marcosbernardo2802/portal/main/images/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/marcosbernardo2802/portal/main/images/favicon.png">
 
-    <!-- FONTES -->
+    <!-- Fonte Inter (padrão do Portal) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- ÍCONES -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -182,25 +26,31 @@
 
     <style>
         :root {
-            --color-bg: #0a0f18;
-            --color-text: #e0e0e0;
+            --color-bg: #131314;
+            --color-surface: #1e1e20;
+            --color-surface-hover: #282a2c;
+            --color-text: #e3e3e3;
+            --color-text-muted: #c4c7c5;
             --color-primary: #00f2fe;
-            --color-secondary: #e63946;
-            --color-card-bg: rgba(16, 26, 45, 0.7);
-            --color-card-border: #223354;
-            --color-shadow: rgba(0, 242, 254, 0.2);
+            --color-secondary: #ef4444;
+            --color-card-bg: #1e1e20;
+            --color-card-border: #333537;
+            --color-shadow: rgba(0, 242, 254, 0.15);
             --color-highlight: #ffd700;
-            --font-main: 'Exo 2', sans-serif;
+            --font-main: 'Inter', sans-serif;
         }
 
         body.light-theme {
-            --color-bg: #f4f7f9;
-            --color-text: #333333;
-            --color-primary: #005fbd;
-            --color-secondary: #d90429;
-            --color-card-bg: rgba(255, 255, 255, 0.85);
+            --color-bg: #ffffff;
+            --color-surface: #f0f4f9;
+            --color-surface-hover: #e1e5ea;
+            --color-text: #1f1f1f;
+            --color-text-muted: #444746;
+            --color-primary: #2563eb;
+            --color-secondary: #dc2626;
+            --color-card-bg: #f0f4f9;
             --color-card-border: #d1d9e0;
-            --color-shadow: rgba(0, 0, 0, 0.1);
+            --color-shadow: rgba(37, 99, 235, 0.12);
             --color-highlight: #b8860b;
         }
 
@@ -214,9 +64,10 @@
             line-height: 1.6;
             transition: background-color 0.3s ease, color 0.3s ease;
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+        .container { width: 100%; max-width: 100%; margin: 0 auto; padding: 1.5rem 1.25rem; }
         
         /* BOTÕES FLUTUANTES */
         .floating-button {
@@ -227,101 +78,82 @@
             display: flex; justify-content: center; align-items: center;
             transition: all 0.3s ease;
         }
-        .floating-button:hover { transform: scale(1.1); box-shadow: 0 0 10px var(--color-shadow); }
+        .floating-button:hover { transform: scale(1.08); background-color: var(--color-surface-hover); box-shadow: 0 0 12px var(--color-shadow); }
         .floating-button svg { width: 20px; height: 20px; fill: var(--color-primary); }
         .theme-switcher { top: 20px; right: 20px; }
         .back-to-portal { top: 20px; left: 20px; }
         .light-theme #theme-icon-dark, body:not(.light-theme) #theme-icon-light { display: none; }
 
-        /* BANNER */
-        .tool-banner { margin-bottom: 2rem; }
-        .tool-banner a { display: block; line-height: 0; }
-        .tool-banner-image {
-            width: 100%; height: auto; max-height: 150px;
-            object-fit: cover; border-radius: 12px;
-            border: 1px solid var(--color-card-border);
-            transition: transform 0.3s ease;
-        }
-        .tool-banner-image:hover { transform: scale(1.02); opacity: 0.9; }
-
         /* CARTÕES DE CONTEÚDO */
         .content-card {
             background-color: var(--color-card-bg);
-            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--color-card-border);
-            border-radius: 12px; padding: 2.5rem; margin-bottom: 2rem;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem;
+            box-shadow: 0 0 15px var(--color-shadow);
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
-        .light-theme .content-card { box-shadow: 0 8px 25px var(--color-shadow); }
+        .light-theme .content-card {
+            border-color: var(--color-card-border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
 
         h1, h2, h3 { color: var(--color-primary); margin-bottom: 1rem; }
-        h1 { color: var(--color-secondary); text-align: center; font-size: 1.8rem; text-shadow: 0 0 10px rgba(230, 57, 70, 0.3); }
+        h1 { color: var(--color-primary); text-align: center; font-size: 1.5rem; font-weight: 700; }
         
         /* ESTILOS DO FORMULÁRIO */
         .data-box {
-            background: rgba(0, 0, 0, 0.2);
-            padding: 1.5rem; border-radius: 8px;
-            border: 1px dashed var(--color-card-border);
+            background: var(--color-bg);
+            padding: 1.25rem; border-radius: 0.75rem;
+            border: 1px solid var(--color-card-border);
             transition: all 0.3s ease;
         }
-        .light-theme .data-box { background: rgba(0,0,0,0.05); }
 
         .form-label {
             display: flex; justify-content: space-between;
-            color: var(--color-text); font-weight: 600; font-size: 0.775rem;
-            margin-bottom: 0.25rem;
+            color: var(--color-text-muted); font-weight: 500; font-size: 0.8rem;
+            margin-bottom: 0.35rem;
             align-items: center;
         }
-        .required-star { color: var(--color-secondary); margin-right: 4px; font-weight: bold; }
 
         .form-input {
             width: 100%;
-            background-color: rgba(0, 0, 0, 0.3);
+            background-color: var(--color-surface);
             border: 1px solid var(--color-card-border);
-            border-radius: 6px;
-            padding: 0.60rem 1rem;
+            border-radius: 0.625rem;
+            padding: 0.55rem 0.9rem;
             color: var(--color-text);
             font-family: var(--font-main);
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-        }
-        .light-theme .form-input {
-            background-color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .form-input:focus {
             border-color: var(--color-primary);
-            box-shadow: 0 0 8px var(--color-shadow);
+            box-shadow: 0 0 0 3px var(--color-shadow);
             outline: none;
         }
-        .form-input::placeholder { color: #888; }
+        .form-input::placeholder { color: var(--color-text-muted); opacity: 0.7; }
 
         /* BOTÃO PRINCIPAL */
         .btn-submit {
             width: auto;
             min-width: 160px;
             margin: 0 auto;
-            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
-            color: white; border: none; 
-            padding: 0.6rem 1.5rem;
-            border-radius: 8px;
-            font-size: 0.9rem;
+            background: var(--color-primary);
+            color: #131314; border: none; 
+            padding: 0.65rem 1.5rem;
+            border-radius: 0.625rem;
+            font-size: 0.875rem;
             font-weight: 700; cursor: pointer;
-            transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 8px;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            transition: all 0.2s ease; display: flex; justify-content: center; align-items: center; gap: 8px;
         }
-        .light-theme .btn-submit { background: linear-gradient(45deg, #2563eb, #1e3a8a); }
-        .btn-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5); }
-        .light-theme .btn-submit:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4); }
-        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-
-        .btn-download {
-            /* Herda tudo do btn-submit, mantido apenas para referência sem quebrar classes */
-        }
+        .light-theme .btn-submit { background: var(--color-primary); color: #fff; }
+        .btn-submit:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.92; }
+        .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
 
         .spinner {
             border: 3px solid rgba(255, 255, 255, 0.2);
             border-top: 3px solid #ffffff;
-            border-radius: 50%; width: 20px; height: 20px;
+            border-radius: 50%; width: 18px; height: 18px;
             animation: spin 1s linear infinite;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -329,23 +161,22 @@
         /* UPLOAD ZONE CUSTOMIZADA */
         .upload-zone {
             width: 100%;
-            min-height: 150px;
+            min-height: 140px;
             border: 2px dashed var(--color-card-border);
-            border-radius: 12px;
+            border-radius: 0.75rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            background: rgba(0, 0, 0, 0.2);
+            background: var(--color-surface);
             cursor: pointer;
-            transition: all 0.3s ease;
-            padding: 2rem;
+            transition: all 0.25s ease;
+            padding: 1.75rem;
         }
-        .light-theme .upload-zone { background: rgba(255, 255, 255, 0.4); }
-        .upload-zone:hover, .upload-zone.dragover { border-color: #3b82f6; background: rgba(59, 130, 246, 0.1); }
-        .upload-zone i { font-size: 3rem; margin-bottom: 12px; color: #3b82f6; transition: transform 0.3s ease; }
-        .upload-zone:hover i, .upload-zone.dragover i { transform: translateY(-5px); }
+        .upload-zone:hover, .upload-zone.dragover { border-color: var(--color-primary); background: rgba(0, 242, 254, 0.06); }
+        .upload-zone i { font-size: 2.5rem; margin-bottom: 10px; color: var(--color-primary); transition: transform 0.25s ease; }
+        .upload-zone:hover i, .upload-zone.dragover i { transform: translateY(-4px); }
 
         /* THUMBNAILS PRE-CONVERSÃO */
         .upload-thumbnails {
@@ -353,13 +184,12 @@
             padding-bottom: 8px; margin-top: 12px; width: 100%;
         }
         .upload-thumbnails::-webkit-scrollbar { height: 6px; }
-        .upload-thumbnails::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.1); border-radius: 4px; }
-        .light-theme .upload-thumbnails::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); }
-        .upload-thumbnails::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 4px; }
+        .upload-thumbnails::-webkit-scrollbar-track { background: transparent; border-radius: 4px; }
+        .upload-thumbnails::-webkit-scrollbar-thumb { background: var(--color-primary); border-radius: 4px; }
         
         .upload-thumb-wrapper {
-            position: relative; flex-shrink: 0; width: 50px; height: 50px; border-radius: 6px; overflow: hidden; cursor: pointer;
-            border: 1px solid var(--color-card-border); background: rgba(0,0,0,0.5);
+            position: relative; flex-shrink: 0; width: 52px; height: 52px; border-radius: 0.5rem; overflow: hidden; cursor: pointer;
+            border: 1px solid var(--color-card-border); background: var(--color-bg);
         }
         .upload-thumb-item {
             width: 100%; height: 100%; object-fit: cover; transition: filter 0.1s, opacity 0.2s;
@@ -372,8 +202,8 @@
         .upload-thumb-wrapper:hover .hover-icon { opacity: 1; }
 
         /* TABS (ESTAÇÃO DE RETOQUE) */
-        .tab-btn { padding: 0.6rem 0.2rem; text-align: center; cursor: pointer; transition: all 0.2s; font-size: 0.8rem; font-weight: bold; opacity: 0.5; color: var(--color-text); border-bottom: 2px solid transparent; }
-        .tab-btn:hover { opacity: 0.8; }
+        .tab-btn { padding: 0.6rem 0.2rem; text-align: center; cursor: pointer; transition: all 0.2s; font-size: 0.8rem; font-weight: 600; opacity: 0.6; color: var(--color-text); border-bottom: 2px solid transparent; }
+        .tab-btn:hover { opacity: 0.9; }
         .tab-btn.active { opacity: 1; border-bottom: 2px solid var(--color-primary); color: var(--color-primary); }
         .tab-content { animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -381,10 +211,10 @@
         /* PREVIEW DE IMAGEM */
         .image-preview-container {
             max-width: 100%;
-            border-radius: 8px;
+            border-radius: 0.75rem;
             overflow: hidden;
             border: 1px solid var(--color-card-border);
-            background: rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.35);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -400,32 +230,29 @@
         input[type=range] {
             -webkit-appearance: none; width: 100%; background: transparent;
         }
+        input[type=range]:disabled { opacity: 0.4; cursor: not-allowed; }
         input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none; height: 18px; width: 18px; border-radius: 50%;
-            background: var(--color-primary); cursor: pointer; margin-top: -7px;
-            box-shadow: 0 0 8px var(--color-primary);
+            -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%;
+            background: var(--color-primary); cursor: pointer; margin-top: -6px;
             border: 2px solid var(--color-card-bg);
         }
         .light-theme input[type=range]::-webkit-slider-thumb {
             background: var(--color-primary); 
             border: 2px solid #ffffff;
-            box-shadow: 0 0 5px rgba(0,0,0,0.4);
         }
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%; height: 4px; cursor: pointer;
             background: var(--color-card-border); border-radius: 2px;
         }
-        .light-theme input[type=range]::-webkit-slider-runnable-track { background: rgba(0, 95, 189, 0.4); }
 
         /* GALERIA DE RECENTES */
         .recent-card {
-            background: rgba(0,0,0,0.2); border: 1px solid var(--color-card-border);
-            border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
-            transition: transform 0.2s;
+            background: var(--color-bg); border: 1px solid var(--color-card-border);
+            border-radius: 0.75rem; overflow: hidden; display: flex; flex-direction: column;
+            transition: transform 0.2s, border-color 0.2s;
         }
-        .light-theme .recent-card { background: rgba(255,255,255,0.5); }
-        .recent-card:hover { transform: translateY(-3px); border-color: var(--color-primary); }
-        .recent-img-container { height: 100px; width: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; cursor: pointer; }
+        .recent-card:hover { transform: translateY(-2px); border-color: var(--color-primary); }
+        .recent-img-container { height: 100px; width: 100%; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; cursor: pointer; }
         .recent-img-container img { max-width: 100%; max-height: 100%; object-fit: cover; width: 100%; height: 100%; transition: opacity 0.2s; }
         .recent-img-container:hover img { opacity: 0.6; }
         .recent-img-container .hover-icon { position: absolute; font-size: 1.5rem; color: var(--color-primary); opacity: 0; transition: opacity 0.2s; pointer-events: none; text-shadow: 0 0 5px rgba(0,0,0,0.8); }
@@ -433,7 +260,7 @@
 
         /* BOTÃO EXCLUIR ITEM DA GALERIA */
         .btn-excluir-item {
-            background: rgba(230,57,70,0.1);
+            background: rgba(239,68,68,0.12);
             color: var(--color-secondary);
             transition: all 0.2s;
         }
@@ -442,45 +269,44 @@
             color: white;
         }
 
-        /* RODAPÉ */
-        footer { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-card-border); color: #888; text-align: center; }
-        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
-        .footer-link { color: var(--color-text); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color 0.3s; }
-        .footer-link:hover { color: var(--color-primary); }
-        .footer-link svg { width: 20px; height: 20px; fill: var(--color-primary); }
-        .copyright-text { font-size: 0.9em; }
+        /* Integração nativa quando embutido no Portal */
+        html.in-portal, body.in-portal {
+            background: transparent !important;
+            overflow-y: hidden;
+        }
+        body.in-portal .floating-button { display: none !important; }
+        body.in-portal .content-card > h1,
+        body.in-portal .content-card > p { display: none; }
+        body.in-portal .container {
+            width: 100%;
+            max-width: 100%;
+            padding: 1rem 1.25rem;
+        }
 
         @media (max-width: 600px) {
             .container { padding: 1rem; }
-            h1 { font-size: 1.5rem; }
-            .content-card { padding: 1.5rem; }
+            h1 { font-size: 1.35rem; }
+            .content-card { padding: 1.25rem; }
         }
     </style>
 </head>
 <body id="top">
 
     <!-- BOTÕES DE NAVEGAÇÃO -->
-    <a href="https://cronicasestelares.vercel.app/" class="floating-button back-to-portal" title="Voltar ao portal">
+    <a href="https://cronicasestelares.vercel.app/" class="floating-button back-to-portal" title="Voltar ao portal" aria-label="Voltar ao portal">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
     </a>
     
-    <div id="theme-toggle" class="floating-button theme-switcher" title="Alternar tema">
+    <button type="button" id="theme-toggle" class="floating-button theme-switcher" title="Alternar tema" aria-label="Alternar tema">
         <svg id="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.64,13.14C20.97,13.14 20.3,13.42 19.82,13.9C19.34,14.38 19.06,15.05 19.06,15.72C19.06,16.39 19.34,17.06 19.82,17.54C20.3,18.02 20.97,18.3 21.64,18.3C22.31,18.3 22.98,18.02 23.46,17.54C23.94,17.06 24.22,16.39 24.22,15.72C24.22,15.05 23.94,14.38 23.46,13.9C22.98,13.42 22.31,13.14 21.64,13.14Z M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22C15.93,22 19.33,19.79 20.94,16.63C17.9,17.56 14.62,16.4 12.5,13.82C10.38,11.24 10.45,7.87 12.68,5.3C11.39,4.28 9.81,3.75 8.12,4.05C5.91,4.5 4.05,6.17 3.34,8.36C2.63,10.55 3.19,12.94 4.83,14.57C6.47,16.21 8.85,16.78 11.05,16.07C11.33,16 11.62,15.95 11.9,15.9C11.53,15.33 11.25,14.68 11.09,14C10.23,10.82 11.7,7.5 14.5,5.8C15.45,5.23 16.5,4.96 17.55,5C17.84,2.92 15.15,2 12,2Z"/></svg>
         <svg id="theme-icon-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5V2.5H11V4.5H12M18.6,6.5L19.8,5.3L18.4,3.9L17.2,5.1L18.6,6.5M20.5,11H22.5V12H20.5V11M17.2,18.9L18.4,20.1L19.8,18.7L18.6,17.5L17.2,18.9M12,20.5V22.5H13V20.5H12M5.4,17.5L4.2,18.7L2.8,17.3L4,16.1L5.4,17.5M3.5,12H1.5V11H3.5V12M6.8,5.1L5.6,3.9L4.2,5.3L5.4,6.5L6.8,5.1Z"/></svg>
-    </div>
+    </button>
 
     <main class="container">
-        <!-- BANNER -->
-        <div class="tool-banner">
-            <a href="https://www.youtube.com/@CronicasEstelaress" target="_blank" rel="noopener noreferrer">
-                <img class="tool-banner-image" src="https://raw.githubusercontent.com/marcosbernardo2802/portal/main/images/baner-app.png" alt="Banner Crônicas Estelares">
-            </a>
-        </div>
-
         <!-- CONTEÚDO PRINCIPAL -->
         <div class="content-card">
             <h1><i class="fas fa-file-image"></i> Conversor de Imagens</h1>
-            <p style="text-align: center; margin-bottom: 2rem;">Converta para WEBP, JPEG ou PNG e otimize seus arquivos. Processamento 100% local e seguro.</p>
+            <p class="text-sm text-center mb-6" style="color: var(--color-text-muted);">Converta para WEBP, JPEG ou PNG e otimize seus arquivos. Processamento 100% local e seguro.</p>
 
             <!-- ÁREA DA FERRAMENTA -->
             <div class="data-box" id="app-container">
@@ -521,7 +347,7 @@
                     <!-- OPÇÕES DE CONVERSÃO -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="form-label">
+                            <label for="select-format" class="form-label">
                                 <span><i class="fas fa-exchange-alt mr-1"></i> Formato de Saída</span>
                             </label>
                             <select id="select-format" class="form-input cursor-pointer appearance-none">
@@ -532,12 +358,50 @@
                         </div>
 
                         <div>
-                            <label class="form-label">
+                            <label for="input-quality" class="form-label">
                                 <span><i class="fas fa-sliders-h mr-1"></i> Qualidade: <span id="quality-val" class="font-bold text-[var(--color-primary)]">80%</span></span>
                                 <span style="font-size: 0.65rem; opacity: 0.6;">(Aplica em WEBP/JPEG)</span>
                             </label>
                             <div class="flex items-center h-[38px] px-2 bg-[rgba(0,0,0,0.1)] border border-[var(--color-card-border)] rounded-md">
                                 <input type="range" id="input-quality" min="1" max="100" step="1" value="80">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="select-resize" class="form-label">
+                                <span><i class="fas fa-expand-arrows-alt mr-1"></i> Redimensionar (Largura Máx.)</span>
+                            </label>
+                            <div class="flex gap-2">
+                                <select id="select-resize" class="form-input cursor-pointer appearance-none">
+                                    <option value="original">Original (Sem redimensionar)</option>
+                                    <option value="1920">Full HD (1920px)</option>
+                                    <option value="1280">Thumbnail YouTube (1280px)</option>
+                                    <option value="1080">Web / Leve (1080px)</option>
+                                    <option value="custom">Personalizado (px)</option>
+                                </select>
+                                <input type="number" id="input-custom-width" min="16" max="8000" value="1920" placeholder="px" class="form-input hidden w-28 shrink-0" aria-label="Largura máxima em pixels">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="select-naming" class="form-label">
+                                    <span><i class="fas fa-tag mr-1"></i> Nome na Saída</span>
+                                </label>
+                                <select id="select-naming" class="form-input cursor-pointer appearance-none">
+                                    <option value="cronicas">Crônicas Estelares (0001)</option>
+                                    <option value="original">Manter nome original</option>
+                                    <option value="seq">Sequencial (0001, 0002...)</option>
+                                </select>
+                            </div>
+                            <div id="jpeg-bg-wrapper" class="hidden">
+                                <label for="select-jpeg-bg" class="form-label">
+                                    <span><i class="fas fa-fill-drip mr-1"></i> Fundo (PNG → JPG)</span>
+                                </label>
+                                <select id="select-jpeg-bg" class="form-input cursor-pointer appearance-none">
+                                    <option value="#FFFFFF">Branco (#FFFFFF)</option>
+                                    <option value="#000000">Preto (#000000)</option>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -602,6 +466,11 @@
                 </h3>
                 
                 <div class="data-box flex flex-col items-center">
+                    <div class="w-full flex justify-end mb-2">
+                        <button type="button" id="btn-compare-original" class="hidden px-3 py-1 rounded-lg text-xs font-semibold border border-[var(--color-card-border)] bg-[var(--color-surface)] text-[var(--color-text)] hover:border-[var(--color-primary)] transition-colors select-none">
+                            <i class="fas fa-eye mr-1"></i> Segure para ver Original
+                        </button>
+                    </div>
                     <!-- PREVIEW DA IMAGEM -->
                     <div id="preview-container" class="image-preview-container w-full">
                         <img id="preview-img" class="image-preview" src="" alt="Preview da imagem convertida">
@@ -625,10 +494,10 @@
                     
                     <!-- BOTÕES FINAIS -->
                     <div class="flex flex-col md:flex-row gap-4 w-full justify-center">
-                        <button id="btn-download" class="btn-submit btn-download w-full md:w-auto">
+                        <button type="button" id="btn-download" class="btn-submit btn-download w-full md:w-auto">
                             <i class="fas fa-download"></i> Baixar Imagem Otimizada
                         </button>
-                        <button onclick="resetApp()" class="btn-submit w-full md:w-auto" style="background: transparent; border: 1px solid #3b82f6; color: #3b82f6;">
+                        <button type="button" onclick="resetApp()" class="btn-submit w-full md:w-auto" style="background: transparent; border: 1px solid var(--color-primary); color: var(--color-primary);">
                             <i class="fas fa-redo"></i> Nova Conversão
                         </button>
                     </div>
@@ -645,10 +514,10 @@
                         <i class="fas fa-history"></i> Conversões Recentes
                     </h3>
                     <div class="flex gap-2 w-full sm:w-auto">
-                        <button id="btn-limpar-galeria" class="btn-submit hidden" style="background: rgba(230,57,70,0.1); color: var(--color-secondary); border: 1px solid var(--color-secondary); min-width: auto; margin: 0; padding: 0.4rem 1rem; font-size: 0.8rem;" title="Apagar toda a galeria">
+                        <button type="button" id="btn-limpar-galeria" class="btn-submit hidden" style="background: rgba(239,68,68,0.12); color: var(--color-secondary); border: 1px solid var(--color-secondary); min-width: auto; margin: 0; padding: 0.4rem 1rem; font-size: 0.8rem;" title="Apagar toda a galeria">
                             <i class="fas fa-trash-alt"></i> Limpar
                         </button>
-                        <button id="btn-download-lote" class="btn-submit btn-download hidden" style="min-width: auto; margin: 0; padding: 0.4rem 1rem; font-size: 0.8rem;" title="Baixar todas as imagens em ZIP">
+                        <button type="button" id="btn-download-lote" class="btn-submit btn-download hidden" style="min-width: auto; margin: 0; padding: 0.4rem 1rem; font-size: 0.8rem;" title="Baixar todas as imagens em ZIP">
                             <i class="fas fa-file-archive"></i> Baixar Lote (ZIP)
                         </button>
                     </div>
@@ -663,32 +532,6 @@
 
         </div>
     </main>
-
-    <!-- RODAPÉ -->
-    <footer>
-        <div class="container">
-            <div style="background: rgba(0,0,0,0.2); border: 1px dashed var(--color-card-border); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; display: inline-block;">
-                <p style="font-size: 0.85rem; margin-bottom: 0.5rem;"><i class="fas fa-heart" style="color: var(--color-secondary);"></i> Apoie a Frota Solares (Meta do PC Novo) via Pix:</p>
-                <code style="color: var(--color-primary); font-weight: 700; user-select: all;">cronicasestelares.oficial@gmail.com</code>
-            </div>
-
-            <div class="footer-links">
-                <a href="https://www.youtube.com/channel/UCSI73DwupK9w8SLPESX1DNw/join" target="_blank" class="footer-link" title="Seja Membro Oficial">
-                    <i class="fas fa-medal" style="font-size: 1.2rem; color: var(--color-highlight);"></i>
-                    <span>Alistamento</span>
-                </a>
-                <a href="https://www.youtube.com/@CronicasEstelaress" target="_blank" class="footer-link">
-                    <i class="fab fa-youtube" style="font-size: 1.2rem; color: red;"></i>
-                    <span>Canal no YouTube</span>
-                </a>
-                <a href="https://cronicasestelares.vercel.app/" target="_blank" class="footer-link">
-                    <i class="fas fa-rocket" style="color: var(--color-primary);"></i>
-                    <span>Ferramentas da Frota</span>
-                </a>
-            </div>
-            <p class="copyright-text">&copy; <span id="current-year">2026</span> Crônicas Estelares. Sistemas desenvolvidos pelo Comandante Marcos.</p>
-        </div>
-    </footer>
 
     <!-- MODAL DE PREVIEW EM TEMPO REAL -->
     <div id="live-preview-modal" class="fixed inset-0 z-[2000] hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm transition-opacity">
@@ -721,7 +564,7 @@
                     <button type="button" class="tab-btn active flex-1" data-tab="tab-cores" title="Ajustes de Luz e Cor"><i class="fas fa-palette"></i> Cor</button>
                     <button type="button" class="tab-btn flex-1" data-tab="tab-forma" title="Formato, Geometria e Borda"><i class="fas fa-crop-alt"></i> Forma</button>
                     <button type="button" class="tab-btn flex-1" data-tab="tab-efeitos" title="Efeitos Especiais"><i class="fas fa-magic"></i> Efeitos</button>
-                    <button type="button" class="tab-btn flex-1" data-tab="tab-texto" title="Marcas de Água e Logótipos"><i class="fas fa-stamp"></i> Marca</button>
+                    <button type="button" class="tab-btn flex-1" data-tab="tab-texto" title="Marcas d'Água e Logotipos"><i class="fas fa-stamp"></i> Marca</button>
                 </div>
                 
                 <div class="space-y-4 overflow-y-auto flex-grow pr-2" style="scrollbar-width: thin;">
@@ -857,7 +700,7 @@
                     <div id="tab-texto" class="tab-content hidden space-y-4">
                         <!-- Seção de Logo -->
                         <div class="bg-[rgba(0,0,0,0.15)] p-3 rounded-lg border border-[var(--color-card-border)] border-dashed">
-                            <label class="form-label text-[0.8rem] mb-2"><span class="text-[var(--color-primary)]"><i class="fas fa-image"></i> Logótipo (Marca de Água)</span></label>
+                            <label class="form-label text-[0.8rem] mb-2"><span class="text-[var(--color-primary)]"><i class="fas fa-image"></i> Logotipo (Marca d'Água)</span></label>
                             <input type="file" id="modal-input-logo" accept="image/png, image/jpeg, image/webp" class="form-input text-xs h-[32px] py-1 mb-3 cursor-pointer">
                             
                             <div class="grid grid-cols-2 gap-3">
@@ -962,11 +805,44 @@
     <!-- LÓGICA DA APLICAÇÃO -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Atualizar ano
-            const currentYearEl = document.getElementById('current-year');
-            if (currentYearEl) {
-                currentYearEl.textContent = new Date().getFullYear();
+            // Integração nativa com o Portal
+            let lastSentHeight = 0;
+            let portalObserver = null;
+
+            function notifyPortalHeight() {
+                if (!document.body.classList.contains('in-portal')) return;
+                const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+                if (h > 0 && h !== lastSentHeight) {
+                    lastSentHeight = h;
+                    window.parent.postMessage({ action: 'resizeIframe', height: h }, '*');
+                }
             }
+
+            function enablePortalMode() {
+                if (!document.body.classList.contains('in-portal')) {
+                    document.documentElement.classList.add('in-portal');
+                    document.body.classList.add('in-portal');
+                }
+                if (!portalObserver) {
+                    portalObserver = new MutationObserver(notifyPortalHeight);
+                    portalObserver.observe(document.body, { childList: true, subtree: true, attributes: true });
+                }
+                notifyPortalHeight();
+            }
+
+            if (window.self !== window.top) {
+                enablePortalMode();
+            }
+
+            window.addEventListener('message', (event) => {
+                if (!event.data || typeof event.data !== 'object') return;
+                if (event.data.action === 'setTheme') {
+                    document.body.classList.toggle('light-theme', event.data.theme === 'light');
+                }
+                if (event.data.isPortal === true) {
+                    enablePortalMode();
+                }
+            });
 
             // Lógica do Tema
             const themeBtn = document.getElementById('theme-toggle');
@@ -1006,6 +882,14 @@
             const selectFormat = document.getElementById('select-format');
             const inputQuality = document.getElementById('input-quality');
             const qualityVal = document.getElementById('quality-val');
+            const selectResize = document.getElementById('select-resize');
+            const inputCustomWidth = document.getElementById('input-custom-width');
+            const selectNaming = document.getElementById('select-naming');
+            const jpegBgWrapper = document.getElementById('jpeg-bg-wrapper');
+            const selectJpegBg = document.getElementById('select-jpeg-bg');
+            const btnCompareOriginal = document.getElementById('btn-compare-original');
+            let currentPreviewConvertedUrl = '';
+            let currentPreviewOriginalUrl = '';
             
             // Filtros
             const inputBrightness = document.getElementById('input-brightness');
@@ -1164,6 +1048,7 @@
             let modalFlipH = 1;
             let modalFlipV = 1;
             let currentLogoObj = null; // Guardará o objeto Image() do logo
+            let currentLogoObjectUrl = null;
 
             // Resultado
             const previewContainer = document.getElementById('preview-container');
@@ -1317,9 +1202,56 @@
                 resetBotao();
             });
 
-            // --- SLIDER DE QUALIDADE ---
-            inputQuality.addEventListener('input', (e) => {
-                qualityVal.textContent = `${e.target.value}%`;
+            // --- SLIDER DE QUALIDADE, FORMATO, RESIZE E COMPARADOR ---
+            const syncQualityState = () => {
+                const isPng = selectFormat.value === 'image/png';
+                const isJpeg = selectFormat.value === 'image/jpeg';
+                inputQuality.disabled = isPng;
+                qualityVal.textContent = isPng ? 'Sem perda (PNG)' : `${inputQuality.value}%`;
+                jpegBgWrapper.classList.toggle('hidden', !isJpeg);
+            };
+            selectFormat.addEventListener('change', syncQualityState);
+            inputQuality.addEventListener('input', syncQualityState);
+            syncQualityState();
+
+            selectResize.addEventListener('change', () => {
+                inputCustomWidth.classList.toggle('hidden', selectResize.value !== 'custom');
+            });
+
+            const getMaxTargetWidth = () => {
+                if (selectResize.value === 'original') return 0;
+                if (selectResize.value === 'custom') {
+                    const v = parseInt(inputCustomWidth.value, 10);
+                    return Number.isFinite(v) && v > 0 ? v : 0;
+                }
+                return parseInt(selectResize.value, 10) || 0;
+            };
+
+            const buildOutputFileName = (file, seqNumber, extension) => {
+                const ext = extension === 'jpeg' ? 'jpg' : extension;
+                const mode = selectNaming.value;
+                if (mode === 'original') {
+                    const base = file.name.replace(/\.[^/.]+$/, '') || `imagem_${seqNumber}`;
+                    return `${base}.${ext}`;
+                }
+                if (mode === 'seq') {
+                    return `${seqNumber}.${ext}`;
+                }
+                return `Cronicas_Estelares_${seqNumber}.${ext}`;
+            };
+
+            const showOriginalPreview = (e) => {
+                if (!currentPreviewOriginalUrl) return;
+                if (e.cancelable) e.preventDefault();
+                previewImg.src = currentPreviewOriginalUrl;
+            };
+            const showConvertedPreview = () => {
+                if (currentPreviewConvertedUrl) previewImg.src = currentPreviewConvertedUrl;
+            };
+            btnCompareOriginal.addEventListener('mousedown', showOriginalPreview);
+            btnCompareOriginal.addEventListener('touchstart', showOriginalPreview, { passive: false });
+            ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(ev => {
+                btnCompareOriginal.addEventListener(ev, showConvertedPreview);
             });
 
             // --- LÓGICA DE ABAS (TABS) ---
@@ -1424,8 +1356,8 @@
                     livePreviewTextOverlay.style.fontFamily = tFont;
                     livePreviewTextOverlay.style.color = tColor;
                     livePreviewTextOverlay.style.opacity = tOpacity / 100;
-                    // Reduzimos o tamanho visualmente no preview para se adequar melhor ao ecrã
-                    livePreviewTextOverlay.style.fontSize = `${Math.max(12, tSize * 0.4)}px`; 
+                    const previewRefWidth = livePreviewImg.clientWidth || 400;
+                    livePreviewTextOverlay.style.fontSize = `${Math.max(10, Math.round(previewRefWidth * (tSize / 600)))}px`; 
                     livePreviewTextOverlay.style.left = `${tX}%`;
                     livePreviewTextOverlay.style.top = `${tY}%`;
                 } else {
@@ -1453,8 +1385,13 @@
             // Lógica de Upload do Logo
             modalInputLogo.addEventListener('change', (e) => {
                 const file = e.target.files[0];
+                if (currentLogoObjectUrl) {
+                    URL.revokeObjectURL(currentLogoObjectUrl);
+                    currentLogoObjectUrl = null;
+                }
                 if (file && file.type.startsWith('image/')) {
                     const url = URL.createObjectURL(file);
+                    currentLogoObjectUrl = url;
                     const img = new Image();
                     img.onload = () => {
                         currentLogoObj = img;
@@ -1625,7 +1562,9 @@
             
             const fecharModalPreview = () => {
                 livePreviewModal.classList.add('hidden');
-                document.body.style.overflow = '';
+                if (!document.body.classList.contains('in-portal')) {
+                    document.body.style.overflow = '';
+                }
             };
 
             btnClosePreview.addEventListener('click', fecharModalPreview);
@@ -1653,14 +1592,15 @@
                     const oldSize = currentModalFile.size;
                     const newSize = blob.size;
                     const seqNumber = String(globalImageCounter).padStart(4, '0');
-                    const finalFileName = `Cronicas_Estelares_${seqNumber}.${extension}`;
+                    const finalFileName = buildOutputFileName(currentModalFile, seqNumber, extension);
                     const currentBlobUrl = URL.createObjectURL(blob);
+                    const origUrl = URL.createObjectURL(currentModalFile);
 
-                    adicionarNaGaleria(currentBlobUrl, finalFileName, oldSize, newSize, blob, seqNumber);
+                    adicionarNaGaleria(currentBlobUrl, finalFileName, oldSize, newSize, blob, seqNumber, origUrl);
                     globalImageCounter++;
 
                     fecharModalPreview();
-                    visualizarNaMatriz(currentBlobUrl); // Joga pro visor principal e exibe o resultado
+                    window.visualizarNaMatriz(currentBlobUrl); // Joga pro visor principal e exibe o resultado
                     
                     // Retira a imagem recém convertida da fila (lote pendente)
                     currentFiles = currentFiles.filter(f => f !== currentModalFile);
@@ -1701,10 +1641,13 @@
                             const sourceW = Math.max(1, img.width * (1 - cLeftPct - cRightPct)); // Impede width 0
                             const sourceH = Math.max(1, img.height * (1 - cTopPct - cBottomPct)); // Impede height 0
                             
-                            // Adiciona o tamanho da borda ao canvas para não sobrepor a imagem, ou mantém se a borda for interna
-                            // Usaremos borda interna (inset) para respeitar o tamanho exato de corte da imagem original
-                            processingCanvas.width = isVertical ? sourceH : sourceW;
-                            processingCanvas.height = isVertical ? sourceW : sourceH;
+                            const baseW = isVertical ? sourceH : sourceW;
+                            const baseH = isVertical ? sourceW : sourceH;
+                            const maxTargetW = getMaxTargetWidth();
+                            const scaleFactor = (maxTargetW > 0 && baseW > maxTargetW) ? (maxTargetW / baseW) : 1;
+
+                            processingCanvas.width = Math.max(1, Math.round(baseW * scaleFactor));
+                            processingCanvas.height = Math.max(1, Math.round(baseH * scaleFactor));
                             
                             const ctx = processingCanvas.getContext('2d');
 
@@ -1726,19 +1669,20 @@
                             ctx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) grayscale(${g}%) blur(${blur}px) sepia(${sepia}%) hue-rotate(${hue}deg) invert(${invert}%)`;
 
                             if (targetFormat === 'image/jpeg') {
-                                ctx.fillStyle = '#FFFFFF';
+                                ctx.fillStyle = selectJpegBg.value || '#FFFFFF';
                                 ctx.fillRect(0, 0, processingCanvas.width, processingCanvas.height);
                             }
 
+                            const drawW = sourceW * scaleFactor;
+                            const drawH = sourceH * scaleFactor;
                             ctx.save();
                             if (useModalFilters) {
-                                // Translada para o centro, rotaciona, espelha, e desenha deslocado apenas o recorte
                                 ctx.translate(processingCanvas.width / 2, processingCanvas.height / 2);
                                 ctx.rotate(modalRotation * Math.PI / 180);
                                 ctx.scale(modalFlipH, modalFlipV);
-                                ctx.drawImage(img, sourceX, sourceY, sourceW, sourceH, -sourceW / 2, -sourceH / 2, sourceW, sourceH);
+                                ctx.drawImage(img, sourceX, sourceY, sourceW, sourceH, -drawW / 2, -drawH / 2, drawW, drawH);
                             } else {
-                                ctx.drawImage(img, 0, 0);
+                                ctx.drawImage(img, 0, 0, processingCanvas.width, processingCanvas.height);
                             }
                             ctx.restore();
                             
@@ -1794,7 +1738,8 @@
                                     const tX = parseInt(modalInputTextX.value) / 100;
                                     const tY = parseInt(modalInputTextY.value) / 100;
 
-                                    ctx.font = `bold ${tSize}px ${tFont}`;
+                                    const scaledTextSize = Math.max(10, Math.round(processingCanvas.width * (tSize / 600)));
+                                    ctx.font = `bold ${scaledTextSize}px ${tFont}`;
                                     ctx.fillStyle = tColor;
                                     ctx.textAlign = "center";
                                     ctx.textBaseline = "middle";
@@ -1867,16 +1812,20 @@
                         totalNewSize += newSize;
 
                         const seqNumber = String(globalImageCounter).padStart(4, '0');
-                        const finalFileName = `Cronicas_Estelares_${seqNumber}.${extension}`;
+                        const finalFileName = buildOutputFileName(file, seqNumber, extension);
                         const currentBlobUrl = URL.createObjectURL(blob);
+                        const origUrl = URL.createObjectURL(file);
 
                         // Adiciona na galeria, salvando também o BLOB para facilitar o ZIP da galeria
-                        adicionarNaGaleria(currentBlobUrl, finalFileName, oldSize, newSize, blob, seqNumber);
+                        adicionarNaGaleria(currentBlobUrl, finalFileName, oldSize, newSize, blob, seqNumber, origUrl);
                         
                         globalImageCounter++;
 
                         // Mostra a imagem atual no visor
                         previewContainer.classList.remove('hidden');
+                        currentPreviewConvertedUrl = currentBlobUrl;
+                        currentPreviewOriginalUrl = origUrl;
+                        btnCompareOriginal.classList.remove('hidden');
                         previewImg.src = currentBlobUrl;
 
                         // Configura o botão de download do visor SEMPRE para a imagem visível atual
@@ -1968,10 +1917,11 @@
             });
 
             // --- LÓGICA DA GALERIA DE RECENTES ---
-            function adicionarNaGaleria(url, nome, tamanhoAntigo, tamanhoNovo, blob, numero) {
+            function adicionarNaGaleria(url, nome, tamanhoAntigo, tamanhoNovo, blob, numero, originalUrl = '') {
                 // Adiciona no início da matriz
                 conversoesRecentes.unshift({
                     url: url,
+                    originalUrl: originalUrl,
                     nome: nome,
                     tamanhoAntigo: tamanhoAntigo,
                     tamanhoNovo: tamanhoNovo,
@@ -1984,6 +1934,7 @@
                     const removido = conversoesRecentes.pop();
                     // Limpa a memória apenas das URLs antigas descartadas
                     URL.revokeObjectURL(removido.url);
+                    if (removido.originalUrl) URL.revokeObjectURL(removido.originalUrl);
                 }
 
                 renderizarGaleria();
@@ -2058,7 +2009,10 @@
             btnLimparGaleria.addEventListener('click', (e) => {
                 e.preventDefault();
                 // Destrói todas as URLs simultaneamente para liberar memória
-                conversoesRecentes.forEach(item => URL.revokeObjectURL(item.url));
+                conversoesRecentes.forEach(item => {
+                    URL.revokeObjectURL(item.url);
+                    if (item.originalUrl) URL.revokeObjectURL(item.originalUrl);
+                });
                 conversoesRecentes = [];
                 globalImageCounter = 1; // Reinicia o contador da frota
                 renderizarGaleria();
@@ -2071,10 +2025,10 @@
 
             // --- LÓGICA DE EXCLUSÃO INDIVIDUAL ---
             window.excluirDaGaleria = (url) => {
-                // Remove o item da matriz de dados
+                const itemToDelete = conversoesRecentes.find(item => item.url === url);
                 conversoesRecentes = conversoesRecentes.filter(item => item.url !== url);
-                // Libera a RAM imediatamente destruindo a URL temporária
                 URL.revokeObjectURL(url);
+                if (itemToDelete && itemToDelete.originalUrl) URL.revokeObjectURL(itemToDelete.originalUrl);
                 // Atualiza o painel visual
                 renderizarGaleria();
                 
@@ -2092,6 +2046,9 @@
                 // Restaura a visibilidade do visor principal
                 resultadoContainer.classList.remove('hidden');
                 previewContainer.classList.remove('hidden');
+                currentPreviewConvertedUrl = item.url;
+                currentPreviewOriginalUrl = item.originalUrl || '';
+                btnCompareOriginal.classList.toggle('hidden', !currentPreviewOriginalUrl);
                 previewImg.src = item.url;
 
                 // Atualiza estatísticas exatas da imagem selecionada
